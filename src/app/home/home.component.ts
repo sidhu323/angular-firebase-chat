@@ -17,7 +17,10 @@ import { MatToolbarModule } from '@angular/material/toolbar';
       </button>
     </mat-toolbar>
 
-    <app-message-list [messages]="messageService.messages()" [activeUser]="authService.user()" />
+    <app-message-list
+      [messages]="messageService.messages()"
+      [activeUser]="authService.user()"
+    />
     <app-message-input (send)="messageService.add$.next($event)" />
   </div>`,
   styles: [
@@ -60,6 +63,7 @@ export default class HomeComponent {
   constructor() {
     this.messageService.messages().map((res) => console.log('Res', res));
     effect(() => {
+      console.log('this', this.authService.user);
       if (!this.authService.user()) {
         this.router.navigate(['auth', 'login']);
       }
